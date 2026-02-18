@@ -99,7 +99,6 @@
             <scope>test</scope>
         </dependency>
 
-<!--  I do not know if this would be needed in general or only to make tests work on my macbook -->
         <dependency>
             <groupId>org.xerial.snappy</groupId>
             <artifactId>snappy-java</artifactId>

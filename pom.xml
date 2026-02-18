@@ -6,7 +6,7 @@
 
     <groupId>com.github.bbleiberg</groupId>
     <artifactId>spark-sas7bdat_2.12</artifactId>
-    <version>3.0.1</version>
+    <version>3.1.0</version>
     <packaging>jar</packaging>
 
     <name>spark-sas7bdat</name>
@@ -42,7 +42,7 @@
         <scala.version>2.12.11</scala.version>
         <scala.binary.version>2.12</scala.binary.version>
         <spark.version>3.0.0</spark.version>
-        <parso.version>2.0.11</parso.version>
+        <parso.version>2.0.14</parso.version>
         <scalatest.version>3.1.2</scalatest.version>
 
         <!-- Logging -->
@@ -96,6 +96,13 @@
             <groupId>org.scalatest</groupId>
             <artifactId>scalatest_${scala.binary.version}</artifactId>
             <version>${scalatest.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.xerial.snappy</groupId>
+            <artifactId>snappy-java</artifactId>
+            <version>1.1.10.4</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

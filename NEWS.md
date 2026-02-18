@@ -1,3 +1,7 @@
+## 3.1.0
+
+- **Changed**: Upgrade Parso to 2.0.14.
+
 ## 3.0.0
 
 - **Changed**: Upgrade Parso to 2.0.11.

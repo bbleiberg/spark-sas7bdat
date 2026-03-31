@@ -20,7 +20,7 @@ import java.io.InputStream
 import java.util
 
 import com.epam.parso.SasFileProperties
-import com.epam.parso.impl.SasFileParser
+import com.epam.parso.impl.{DateTimeConstants, SasFileConstants, SasFileParser}
 import com.github.saurfang.sas.util.PrivateMethodExposer
 
 /**
@@ -28,32 +28,16 @@ import com.github.saurfang.sas.util.PrivateMethodExposer
   */
 object ParsoWrapper {
 
-  lazy val DATE_TIME_FORMAT_STRINGS: util.Set[String] = {
-    val field = dateTimeConstantsClass.getDeclaredField("DATETIME_FORMAT_STRINGS")
-    field.setAccessible(true)
-    field.get(null).asInstanceOf[util.Map[String, String]].keySet()
-  }
-  lazy val DATE_FORMAT_STRINGS: util.Set[String] = {
-    val field = dateTimeConstantsClass.getDeclaredField("DATE_FORMAT_STRINGS")
-    field.setAccessible(true)
-    field.get(null).asInstanceOf[util.Map[String, String]].keySet()
-  }
-  lazy val EPSILON: Double = {
-    val field = sasFileConstantsClass.getDeclaredField("EPSILON")
-    field.setAccessible(true)
-    field.getDouble(null)
-  }
-
-  // Read SAS file metadata constants specified by parso.
-  private val sasFileConstantsClass = Class.forName("com.epam.parso.impl.SasFileConstants")
-  private val dateTimeConstantsClass = Class.forName("com.epam.parso.impl.DateTimeConstants")
+  lazy val DATE_TIME_FORMAT_STRINGS: util.Set[String] = DateTimeConstants.DATETIME_FORMAT_STRINGS.keySet()
+  lazy val DATE_FORMAT_STRINGS: util.Set[String] = DateTimeConstants.DATE_FORMAT_STRINGS.keySet()
+  lazy val EPSILON: Double = SasFileConstants.EPSILON
 
   // Define a method to build a SasFileParserWrapper
   def createSasFileParser(inputStream: InputStream): SasFileParserWrapper = {
 
-    // Get an instance of SasFileParser.Builder
-    val parserBuilder = new com.epam.parso.impl.SasFileParser.Builder(inputStream)
-    val sasFileParser = parserBuilder.build()
+    // Build a sasFileParser from our input stream
+    val sasFileParser = new SasFileParser.Builder(inputStream).build()
+
     new SasFileParserWrapper(sasFileParser)
   }
 }
@@ -64,12 +48,12 @@ class SasFileParserWrapper(val sasFileParser: SasFileParser) {
 
   // Expose getSasFileProperties()
   def getSasFileProperties(): SasFileProperties = {
-    sasFileParserPrivateExposer('getSasFileProperties)().asInstanceOf[SasFileProperties]
+    sasFileParser.getSasFileProperties()
   }
 
   // Expose readNext()
   def readNext(): Array[Object] = {
-    sasFileParser.readNext()
+    sasFileParser.readNext().asInstanceOf[Array[Object]]
   }
 
   // Expose readNextPage()

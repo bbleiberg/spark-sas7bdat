@@ -39,14 +39,14 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java.version>11</java.version>
 
-        <scala.version>2.12.11</scala.version>
-        <scala.binary.version>2.12</scala.binary.version>
-        <spark.version>3.0.0</spark.version>
+        <scala.version>2.13.12</scala.version>
+        <scala.binary.version>2.13</scala.binary.version>
+        <spark.version>3.5.0</spark.version>
         <parso.version>2.0.14</parso.version>
         <scalatest.version>3.1.2</scalatest.version>
 
         <!-- Logging -->
-        <log4j-api-scala.version>12.0</log4j-api-scala.version>
+        <log4j-api-scala.version>13.1.0</log4j-api-scala.version>
 
         <!-- Plugin versions -->
         <maven-compiler-plugin.version>3.10.1</maven-compiler-plugin.version>
@@ -70,6 +70,12 @@
         </dependency>
 
         <!-- Apache Spark (provided - available at runtime) -->
+        <dependency>
+            <groupId>org.apache.spark</groupId>
+            <artifactId>spark-core_${scala.binary.version}</artifactId>
+            <version>${spark.version}</version>
+            <scope>provided</scope>
+        </dependency>
         <dependency>
             <groupId>org.apache.spark</groupId>
             <artifactId>spark-sql_${scala.binary.version}</artifactId>
@@ -173,6 +179,14 @@
                 <artifactId>scalatest-maven-plugin</artifactId>
                 <version>${scalatest-maven-plugin.version}</version>
                 <configuration>
+                    <argLine>
+                        --add-exports=java.base/sun.nio.ch=ALL-UNNAMED
+                        --add-opens=java.base/sun.nio.ch=ALL-UNNAMED
+                        --add-exports=java.base/java.nio=ALL-UNNAMED
+                        --add-opens=java.base/java.nio=ALL-UNNAMED
+                        --add-exports=java.base/sun.util.calendar=ALL-UNNAMED
+                        --add-opens=java.base/sun.util.calendar=ALL-UNNAMED
+                    </argLine>
                     <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
                     <junitxml>.</junitxml>
                     <filereports>TestSuite.txt</filereports>
